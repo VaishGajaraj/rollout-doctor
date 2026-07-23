@@ -2,7 +2,7 @@
 
 Rollout Doctor turns raw robot-policy evaluation recordings into evidence you can inspect,
 compare, and reproduce. It reads the SQLite format emitted by
-[`vla-eval`](https://github.com/mbreuss/vla-evaluation-harness), separates policy outcomes
+[`vla-eval`](https://github.com/allenai/vla-evaluation-harness), separates policy outcomes
 from evaluation-infrastructure failures, quantifies uncertainty, ranks episodes for human
 review, and produces both machine-readable artifacts and a self-contained HTML report.
 
@@ -57,6 +57,10 @@ Artifacts:
 
 The input database is opened read-only and is never modified.
 
+The adapter is tested in CI against a database created by the real `vla-eval` `RecordingStore`,
+pinned to a known producer commit. See [Compatibility](docs/compatibility.md) for the validation
+contract and instructions for testing another checkout.
+
 ## Compare a candidate with a baseline
 
 ```bash
@@ -106,6 +110,13 @@ ruff check .
 ruff format --check .
 mypy
 pytest --cov=rollout_doctor --cov-report=term-missing
+```
+
+To run the producer-level integration test against a local `vla-eval` checkout:
+
+```bash
+VLA_EVAL_CHECKOUT=/path/to/vla-evaluation-harness \
+  pytest -m integration tests/integration
 ```
 
 ## Responsible use

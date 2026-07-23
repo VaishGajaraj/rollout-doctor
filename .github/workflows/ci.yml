@@ -15,8 +15,8 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install --upgrade pip
@@ -25,3 +25,22 @@ jobs:
       - run: ruff format --check .
       - run: mypy
       - run: pytest --cov=rollout_doctor --cov-report=term-missing
+
+  vla-eval-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: allenai/vla-evaluation-harness
+          ref: 37cac713a3d851e383ec61e90f3fae4f61f2fcfa
+          path: .integration/vla-evaluation-harness
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e ".[dev]"
+      - name: Exercise the real vla-eval SQLite writer
+        env:
+          VLA_EVAL_CHECKOUT: ${{ github.workspace }}/.integration/vla-evaluation-harness
+        run: pytest -m integration tests/integration

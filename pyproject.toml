@@ -43,6 +43,9 @@ packages = ["src/rollout_doctor"]
 [tool.pytest.ini_options]
 addopts = "--strict-markers --strict-config"
 testpaths = ["tests"]
+markers = [
+  "integration: exercises Rollout Doctor against an external producer checkout",
+]
 
 [tool.ruff]
 line-length = 100
