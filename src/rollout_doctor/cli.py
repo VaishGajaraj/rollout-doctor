@@ -10,6 +10,7 @@ from pathlib import Path
 
 from rollout_doctor.analysis import analyze_run
 from rollout_doctor.comparison import compare_runs
+from rollout_doctor.demo import create_demo_bundle
 from rollout_doctor.errors import RolloutDoctorError
 from rollout_doctor.reader import load_vla_eval_recording
 from rollout_doctor.report import write_analysis, write_comparison
@@ -43,6 +44,11 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="also print the complete JSON comparison to stdout",
     )
+
+    demo = subparsers.add_parser(
+        "demo", help="create sanitized recordings and complete example reports"
+    )
+    demo.add_argument("-o", "--output", type=Path, default=Path("rollout-doctor-demo"))
     return parser
 
 
@@ -75,6 +81,15 @@ def _compare(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def _demo(arguments: argparse.Namespace) -> int:
+    artifacts = create_demo_bundle(arguments.output)
+    print("Created sanitized baseline and candidate recordings.")
+    print(f"Baseline report: {artifacts['baseline_report']}")
+    print(f"Candidate report: {artifacts['candidate_report']}")
+    print(f"Comparison report: {artifacts['comparison_report']}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return a process exit code."""
     parser = _parser()
@@ -84,6 +99,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _analyze(arguments)
         if arguments.command == "compare":
             return _compare(arguments)
+        if arguments.command == "demo":
+            return _demo(arguments)
     except RolloutDoctorError as error:
         print(f"rollout-doctor: error: {error}", file=sys.stderr)
         return 2

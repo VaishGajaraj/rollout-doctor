@@ -2,6 +2,12 @@
 
 All notable changes to Rollout Doctor are documented here.
 
+## Unreleased
+
+- Add a deterministic `rollout-doctor demo` workflow with sanitized baseline and candidate
+  recordings, complete reports, and a comparison.
+- Add golden artifact, output-safety, and HTML-escaping tests.
+
 ## 0.1.1 — 2026-07-23
 
 - Validate the adapter against SQLite databases created by the real `vla-eval` `RecordingStore`.
