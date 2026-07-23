@@ -9,6 +9,7 @@ from rollout_doctor.analysis import analyze_run
 from rollout_doctor.errors import ComparisonError
 from rollout_doctor.models import Episode, EvalRun, JsonObject
 from rollout_doctor.stats import bootstrap_rate_difference
+from rollout_doctor.version import __version__
 
 
 def _evaluable(episodes: tuple[Episode, ...]) -> list[Episode]:
@@ -129,7 +130,7 @@ def compare_runs(baseline: EvalRun, candidate: EvalRun) -> JsonObject:
 
     return {
         "schema_version": "1.0",
-        "tool": {"name": "rollout-doctor", "version": "0.1.0"},
+        "tool": {"name": "rollout-doctor", "version": __version__},
         "baseline": analyze_run(baseline),
         "candidate": analyze_run(candidate),
         "comparison": {

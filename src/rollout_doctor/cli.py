@@ -13,6 +13,7 @@ from rollout_doctor.comparison import compare_runs
 from rollout_doctor.errors import RolloutDoctorError
 from rollout_doctor.reader import load_vla_eval_recording
 from rollout_doctor.report import write_analysis, write_comparison
+from rollout_doctor.version import __version__
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -20,7 +21,7 @@ def _parser() -> argparse.ArgumentParser:
         prog="rollout-doctor",
         description="Audit vla-eval SQLite recordings without modifying them.",
     )
-    parser.add_argument("--version", action="version", version="rollout-doctor 0.1.0")
+    parser.add_argument("--version", action="version", version=f"rollout-doctor {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     analyze = subparsers.add_parser("analyze", help="analyze one recorded evaluation")

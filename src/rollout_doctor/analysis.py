@@ -9,6 +9,7 @@ from typing import Any
 
 from rollout_doctor.models import Episode, EvalRun, JsonObject, StepRow
 from rollout_doctor.stats import describe, robust_high_score, wilson_interval
+from rollout_doctor.version import __version__
 
 
 def _warning(code: str, severity: str, message: str) -> dict[str, str]:
@@ -328,7 +329,7 @@ def analyze_run(run: EvalRun) -> JsonObject:
 
     return {
         "schema_version": "1.0",
-        "tool": {"name": "rollout-doctor", "version": "0.1.0"},
+        "tool": {"name": "rollout-doctor", "version": __version__},
         "run": {
             "eval_id": run.metadata.eval_id,
             "safe_name": run.metadata.safe_name,

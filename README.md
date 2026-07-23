@@ -101,7 +101,7 @@ Rollout Doctor grew out of two concrete open-source problems:
    evidence.
 
 See [How it works](docs/how-it-works.md) for the concepts and [Roadmap](docs/roadmap.md) for
-planned adapters and diagnostics.
+planned adapters and diagnostics. Release history is maintained in the [changelog](CHANGELOG.md).
 
 ## Development
 

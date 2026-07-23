@@ -35,3 +35,13 @@ def test_compare_command_writes_artifacts(
 
 def test_cli_returns_two_for_expected_input_error(tmp_path: Path, capsys: object) -> None:
     assert main(["analyze", str(tmp_path / "missing.sqlite")]) == 2
+
+
+def test_cli_reports_package_version(capsys: object) -> None:
+    import pytest
+
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--version"])
+
+    assert exc_info.value.code == 0
+    assert "rollout-doctor 0.1.1" in capsys.readouterr().out  # type: ignore[attr-defined]
