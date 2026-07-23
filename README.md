@@ -36,6 +36,17 @@ For development:
 python -m pip install -e ".[dev]"
 ```
 
+## Try the complete demo
+
+No robot data is required:
+
+```bash
+rollout-doctor demo --output rollout-doctor-demo
+```
+
+This creates sanitized baseline and candidate recordings, analyzes both, and generates a comparison
+report. See the [demo walkthrough](docs/demo.md) for the expected evidence and artifacts.
+
 ## Analyze one run
 
 ```bash
